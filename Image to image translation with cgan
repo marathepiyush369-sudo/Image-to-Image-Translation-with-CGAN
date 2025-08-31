@@ -1,0 +1,91 @@
+Pix2Pix Image-to-Image Translation Using Conditional GAN (cGAN)
+
+---
+
+1. Introduction
+   Pix2Pix is an image-to-image translation model based on conditional Generative Adversarial Networks (cGANs). It learns a mapping from input images to output images and can be applied to tasks such as turning sketches into photos, maps into satellite images, and more.
+
+2. Environment Setup
+
+```bash
+# Install PyTorch (check your system and CUDA version)
+pip install torch torchvision
+
+# Additional libraries
+pip install matplotlib numpy pillow
+```
+
+3. Dataset Preparation
+
+* Use paired datasets like `facades`, `edges2shoes`, or your custom paired dataset.
+* Images should be resized to 256x256 and normalized to \[-1, 1].
+
+4. Pix2Pix Architecture
+
+**Generator (U-Net)**
+
+```python
+import torch
+import torch.nn as nn
+
+class UNetGenerator(nn.Module):
+    def __init__(self, in_channels=3, out_channels=3):
+        super(UNetGenerator, self).__init__()
+        # Define encoder and decoder layers here
+
+    def forward(self, x):
+        # Implement forward pass
+        return x
+```
+
+**Discriminator (PatchGAN)**
+
+```python
+class PatchDiscriminator(nn.Module):
+    def __init__(self, in_channels=6):  # Input + target concatenated
+        super(PatchDiscriminator, self).__init__()
+        # Define conv layers
+
+    def forward(self, x):
+        # Implement forward pass
+        return x
+```
+
+5. Loss Functions
+
+```python
+adversarial_loss = nn.BCEWithLogitsLoss()
+l1_loss = nn.L1Loss()
+```
+
+* Generator loss = adversarial\_loss + lambda \* L1\_loss (lambda usually 100)
+* Discriminator loss = adversarial\_loss(real) + adversarial\_loss(fake)
+
+6. Training Loop
+
+```python
+for epoch in range(num_epochs):
+    for i, (input_image, target_image) in enumerate(dataloader):
+        # Train Discriminator
+        # Train Generator
+        # Compute losses and update weights
+        pass
+```
+
+7. Testing / Generating Images
+
+```python
+with torch.no_grad():
+    for input_image in test_loader:
+        fake_image = generator(input_image)
+        # Save or display fake_image
+```
+
+8. Saving & Visualizing Results
+
+```python
+torch.save(generator.state_dict(), 'generator.pth')
+torch.save(discriminator.state_dict(), 'discriminator.pth')
+```
+
+Use `matplotlib` to visualize results side-by-side with input and target.
